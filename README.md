@@ -1,88 +1,51 @@
-# HalileSowFirst
-Apprenti Cybersécurité | Sécurité Réseau • Applications • Pentesting | En Apprentissage Actif
-# Bienvenue 👋
+# 🛡️ Nafore Security Tools
 
-### Ibrahim Sow | Apprenti Cybersécurité
+Nafore Security Tools est une suite d'outils de sécurité open-source conçue pour l'analyse réseau et l'audit de vulnérabilités web. Ce projet a été développé pour être multiplateforme et facile d'utilisation, permettant ainsi aux apprentis en cybersécurité et aux professionnels d'effectuer des tests rapides.
 
----
+## 🚀 Fonctionnalités
 
-## 🚀 À Propos de Moi
+La suite comprend quatre outils principaux :
 
-Je suis en transition de carrière passionnante! Après **7 ans d'expérience dans le secteur du commerce et de la mercerie**, j'ai décidé de me lancer dans la **cybersécurité**. Je suis actuellement en auto-apprentissage intensif et je suis fasciné par les domaines de la sécurité informatique.
+### 1. 🌐 Scanner de Ports (Network Scanner)
+- **Description** : Analyse les ports ouverts sur une adresse IP ou un nom d'hôte.
+- **Fonctionnement** : Utilise des sockets TCP pour tenter de se connecter aux ports les plus communs. Effectue un "Banner Grabbing" pour identifier le service qui tourne sur le port.
+- **Usage** : `python3 main.py` -> Option 1.
 
----
+### 2. 🔍 Analyseur de Vulnérabilités Web (Web Vuln Analyzer)
+- **Description** : Scanne un domaine pour détecter des configurations de sécurité manquantes.
+- **Fonctionnement** : Vérifie la présence de headers de sécurité essentiels (CSP, X-Frame-Options, HSTS, etc.) et tente d'accéder à des fichiers sensibles commonly exposed (ex: `.env`, `.git/config`).
+- **Usage** : `python3 main.py` -> Option 2.
 
-## 🔐 Mes Domaines d'Intérêt
+### 3. 🕵️ Outil de Reconnaissance (OSINT Tool)
+- **Description** : Collecte des informations publiques sur une cible.
+- **Fonctionnement** : Extrait les adresses email présentes sur la page d'accueil et tente de découvrir des sous-domaines via une liste de mots-clés courants.
+- **Usage** : `python3 main.py` -> Option 3.
 
-### 🌐 Sécurité des Réseaux
-- Analyse et protection des réseaux
-- Détection des menaces réseau
-- Configuration sécurisée des systèmes
+### 4. 📦 Sniffer de Paquets (TCP Sniffer)
+- **Description** : Capture le trafic TCP en temps réel.
+- **Fonctionnement** : Utilise des sockets brutes (Raw Sockets) pour intercepter les paquets IP et afficher la source, la destination et la taille des données.
+- **Note** : Nécessite des privilèges d'administrateur (`sudo` sur Linux/macOS).
+- **Usage** : `python3 main.py` -> Option 4.
 
-### 🛡️ Sécurité des Applications
-- Identification des vulnérabilités applicatives
-- Sécurisation du code et des données
-- Tests de sécurité des applications
+## 🛠️ Installation & Utilisation
 
-### 🎯 Pentesting & Hacking Éthique
-- Tests d'intrusion
-- Évaluation de la sécurité
-- Exploitation responsable de vulnérabilités
+### Pré-requis
+- Python 3.x
+- Bibliothèques requises : `requests`, `beautifulsoup4`
 
----
+Installation des dépendances :
+```bash
+pip install requests beautifulsoup4
+```
 
-## 📚 Mon Parcours d'Apprentissage
+### Lancement
+Pour lancer la suite d'outils, exécutez simplement le script principal :
+```bash
+python3 main.py
+```
 
-- 🔍 **Apprentissage Autonome**: Recherche approfondie sur Internet et études indépendantes
-- 💡 **En Constant Développement**: Approfondissement des connaissances en cybersécurité
-- 🎓 **Objectif**: Acquérir des compétences solides en sécurité informatique et progresser vers une carrière professionnelle
-
----
-
-## 💼 Expérience Professionnelle
-
-- **Commerce & Mercerie**: 7 ans d'expérience
-- **Cybersécurité**: En apprentissage actif
-
-Cette transition reflète ma passion pour la technologie et ma détermination à construire une nouvelle carrière dans un domaine qui me fascine.
-
----
-
-## 🛠️ Compétences en Développement
-
-### En Cours d'Apprentissage:
-- Fondamentaux de la programmation (Python, Bash, etc.)
-- Outils de cybersécurité et de pentesting
-- Analyse de sécurité réseau
-- Méthodologies de pentesting éthique
+## ⚠️ Avertissement Légal
+L'utilisation de ces outils à des fins malveillantes ou sur des systèmes sans autorisation est strictement interdite et illégale. Ce projet est fourni à des fins éducatives et de test de pénétration autorisé uniquement.
 
 ---
-
-## 🎯 Mes Objectifs
-
-✅ Maîtriser les fondamentaux de la cybersécurité
-✅ Développer des compétences pratiques en pentesting
-✅ Construire un portefeuille de projets de sécurité
-✅ Obtenir mon premier poste en cybersécurité
-
----
-
-## 🔗 Me Contacter
-
-- **LinkedIn**: [Ibrahim Sow](https://www.linkedin.com/in/ibrahim-sow-47b23a184?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
-- **GitHub**: [@HalileSowFirst](https://github.com/HalileSowFirst)
-
----
-
-## 💬 Un Message
-
-Je suis actuellement en quête d'apprentissage et d'opportunités pour développer mes compétences en cybersécurité. Si vous travaillez dans ce domaine ou avez des ressources à partager, je serais ravi d'échanger!
-
----
-
-<div align="center">
-  <p>
-    <strong>Merci de visiter mon profil!</strong>
-  </p>
-  <img src="https://komarev.com/ghpvc/?username=HalileSowFirst&color=3498db" alt="Vues du profil">
-</div>
+*Développé dans le cadre d'un apprentissage actif en cybersécurité.*
