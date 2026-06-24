@@ -18,15 +18,13 @@ def run_tool(script_path, target=None):
     cmd = [sys.executable, script_path]
     if target:
         cmd.append(target)
-    
+
     try:
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
-        print(f"
-[!] Erreur lors de l'exécution de l'outil : {e}")
+        print(f"\n[!] Erreur lors de l'exécution de l'outil : {e}")
     except KeyboardInterrupt:
-        print("
-[!] Exécution interrompue par l'utilisateur.")
+        print("\n[!] Exécution interrompue par l'utilisateur.")
 
 def main():
     # Chemins vers les outils
@@ -40,26 +38,22 @@ def main():
     while True:
         clear_screen()
         print_banner()
-        print("
-Menu Principal :")
+        print("\nMenu Principal :")
         for key, value in tools.items():
             print(f" [{key}] {value[0]}")
         print(" [Q] Quitter")
-        print("
-" + "=" * 60)
-        
+        print("\n" + "=" * 60)
+
         choice = input("Choisissez une option : ").strip().upper()
-        
+
         if choice == 'Q':
-            print("
-Merci d'avoir utilisé Nafore Security Tools. À bientôt !")
+            print("\nMerci d'avoir utilisé Nafore Security Tools. À bientôt !")
             break
-        
+
         if choice in tools:
             tool_name, tool_path = tools[choice]
-            print(f"
-Lancement de : {tool_name}...")
-            
+            print(f"\nLancement de : {tool_name}...")
+
             # Demander une cible si l'outil n'est pas le sniffer
             target = None
             if choice != "4":
@@ -67,17 +61,15 @@ Lancement de : {tool_name}...")
                 if not target:
                     print("[!] Cible requise. Retour au menu.")
                     continue
-            
+
             # Construction du chemin absolu pour éviter les erreurs de répertoire
             full_path = os.path.join(os.path.dirname(__file__), tool_path)
-            
+
             run_tool(full_path, target)
-            
-            input("
-Appuyez sur Entrée pour revenir au menu...")
+
+            input("\nAppuyez sur Entrée pour revenir au menu...")
         else:
-            print("
-[!] Option invalide, veuillez réessayer.")
+            print("\n[!] Option invalide, veuillez réessayer.")
             input("Appuyez sur Entrée pour continuer...")
 
 if __name__ == "__main__":

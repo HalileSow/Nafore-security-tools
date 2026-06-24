@@ -37,16 +37,13 @@ def start_sniffer():
             print(f"TCP Packet: {src_ip} -> {dest_ip} | Length: {len(raw_data)} bytes")
 
     except PermissionError:
-        print("
-[!] Error: Permission Denied. Please run this script with 'sudo'.")
+        print("\n[!] Error: Permission Denied. Please run this script with 'sudo'.")
         sys.exit(1)
     except socket.error as e:
-        print(f"
-[!] Socket Error: {e}")
+        print(f"\n[!] Socket Error: {e}")
         sys.exit(1)
     except KeyboardInterrupt:
-        print("
-[+] Stopping sniffer. Goodbye!")
+        print("\n[+] Stopping sniffer. Goodbye!")
         sys.exit(0)
 
 if __name__ == "__main__":
